@@ -45,45 +45,44 @@
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.07;
+  opacity: 0.05;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Mozaik kao na njihovoj peći */
-.mosaic {
-  background-image: radial-gradient(circle at 50% 50%, currentColor 0 38%, transparent 40%);
-  background-size: 14px 14px;
+/* Editorijalna mreža galerije: šest kadrova različitih proporcija */
+.gallery-grid {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 9.5rem;
+  grid-template-areas: "a a" "b c" "b d" "e d" "f f";
 }
-
-.text-outline {
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(11rem, 17vw, 15.5rem);
+    grid-template-areas: "a a b c" "a a b d" "e e f d";
   }
 }
-.marquee {
-  animation: marquee 38s linear infinite;
-}
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
+
+/* Hero: jedno blago pojavljivanje, bez čekanja na JavaScript */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
-.spin-slow {
-  animation: spin-slow 24s linear infinite;
+.hero-in {
+  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-in-delay {
+  animation-delay: 0.15s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee,
-  .spin-slow {
+  .hero-in {
     animation: none;
   }
 }

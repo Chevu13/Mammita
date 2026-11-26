@@ -49,7 +49,6 @@ export const menu: MenuCategory[] = [
             ingredients: "Pelat, mozzarella, rukola, prosciutto crudo, grana padano, čeri paradajz, maslinovo ulje",
             tags: ["Favorit"],
             image: "prosciutto",
-            signature: true,
           },
           { id: "bresaola", name: "Bresaola", ingredients: "Pelat, mozzarella, rukola, bresaola, grana padano, čeri paradajz, maslinovo ulje" },
           {
@@ -66,7 +65,6 @@ export const menu: MenuCategory[] = [
             ingredients: "Pelat, mozzarella, suvi vrat, feta sir, čeri paradajz, masline",
             tags: ["Favorit meseca"],
             image: "rustica",
-            signature: true,
           },
           { id: "ventricina", name: "Ventricina", ingredients: "Pelat, mozzarella, ventricina, grana padano, čeri paradajz" },
           { id: "buratina", name: "Buratina", ingredients: "Pelat, suvi paradajz, burrata, čeri paradajz, pesto genovese, bosiljak", tags: ["vege"] },
@@ -82,7 +80,7 @@ export const menu: MenuCategory[] = [
             id: "mortadela-pistacchio",
             name: "Mortadela con Pistacchio",
             ingredients: "Neutralna pavlaka, mozzarella, mortadela, sitno mrvljeni pistaći, pesto od pistaća",
-            image: "mortadela",
+            image: "terasaPizza",
             signature: true,
           },
           {
@@ -184,5 +182,5 @@ export const menu: MenuCategory[] = [
 ];
 
 const allItems = menu.flatMap((c) => c.groups.flatMap((g) => g.items));
-const order = ["capra-blu", "mortadela-pistacchio", "prugna", "rustica", "prosciutto"];
+const order = ["capra-blu", "mortadela-pistacchio", "prugna"];
 export const signatureItems = order.map((id) => allItems.find((i) => i.id === id)!).filter((i) => i?.signature);

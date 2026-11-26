@@ -1,5 +1,4 @@
 import { About } from "@/components/About";
-import { Brand } from "@/components/Brand";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
@@ -21,7 +20,6 @@ export default function Home() {
         <Signature />
         <Menu />
         <About />
-        <Brand />
         <Gallery />
         <Contact />
       </main>

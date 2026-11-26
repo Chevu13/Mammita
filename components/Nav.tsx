@@ -33,7 +33,7 @@ export function Nav() {
           solid ? "bg-cream/92 py-2 text-ink shadow-[0_1px_0_rgba(23,19,16,.12)] backdrop-blur-md" : "py-4 text-paper lg:text-ink"
         } ${menuOpen ? "!bg-ink !text-paper !shadow-none" : ""}`}
       >
-        <nav aria-label="Glavna navigacija" className="mx-auto flex max-w-[1440px] items-center justify-between px-5 md:px-10">
+        <nav aria-label="Glavna navigacija" className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 md:px-10">
           <a href="#pocetna" aria-label="Mammita Pizzeria — početna" onClick={() => setMenuOpen(false)}>
             <Logo size={solid ? 52 : 68} className="transition-[width,height] duration-500" />
           </a>
@@ -83,7 +83,6 @@ export function Nav() {
             transition={{ duration: 0.7, ease }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pt-28 pb-10 text-paper lg:hidden"
           >
-            <div aria-hidden className="mosaic pointer-events-none absolute -right-10 bottom-24 h-56 w-56 rounded-full text-paper/10" />
             <ul className="space-y-1">
               {navLinks.map((l, i) => (
                 <li key={l.href} className="overflow-hidden">

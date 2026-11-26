@@ -5,20 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { business } from "@/data/business";
 import { img } from "@/lib/images";
-import { Button, Eyebrow, Reveal, SplitLines, ease } from "./ui";
+import { Button, Reveal, ease } from "./ui";
+import { h2, section, wrap } from "./styles";
 
+// Šest kadrova, svaki za drugi deo Mammite; "area" određuje mesto u editorijalnoj mreži (globals.css).
 const photos = [
-  { src: img.basta, alt: "Ulaz u piceriju Mammita okružen zelenilom" },
-  { src: img.mortadela, alt: "Mortadela con Pistacchio izbliza" },
-  { src: img.terasaGosti, alt: "Gosti za stolom u bašti" },
-  { src: img.pecZrno, alt: "Plamen u peći na drva i zrna kafe" },
-  { src: img.capraBlu, alt: "Capra Blu sa bresaolom i borovnicama" },
-  { src: img.terasaNoc, alt: "Bašta Mammite uveče, pod svetlećim natpisom" },
-  { src: img.enterijer, alt: "Enterijer sa lusterom i velikim prozorima" },
-  { src: img.panino, alt: "Panino Dolce Gusto na tanjiru" },
-  { src: img.ulaz, alt: "Gošća izlazi iz Mammite sa kutijom pice" },
-  { src: img.prugna, alt: "Pizza Prugna na stolu" },
-  { src: img.rustica, alt: "Pizza Rustica na zelenom podmetaču" },
+  { src: img.basta, alt: "Ulaz u piceriju Mammita okružen zelenilom", area: "a" },
+  { src: img.pecNaDrva, alt: "Pizzaiolo ubacuje pizzu u peć na drva obloženu mozaikom", area: "b" },
+  { src: img.prosciutto, alt: "Pizza Prosciutto sa rukolom izbliza", area: "c" },
+  { src: img.terasaGosti, alt: "Gosti za stolom u bašti", area: "d" },
+  { src: img.enterijer, alt: "Enterijer sa lusterom i velikim prozorima", area: "e" },
+  { src: img.terasaPizza, alt: "Pizza na drvenom stolu u bašti", area: "f" },
 ];
 
 export function Gallery() {
@@ -53,45 +50,30 @@ export function Gallery() {
   }, [index, go, close]);
 
   return (
-    <section id="galerija" aria-labelledby="galerija-naslov" className="bg-paper py-24 md:py-36">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="mb-14 flex flex-col gap-10 md:mb-20 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Eyebrow className="mb-6 text-tomato">Galerija</Eyebrow>
-            <SplitLines
-              id="galerija-naslov"
-              lines={[
-                <span key="a" className="font-serif normal-case italic">Trenuci iz</span>,
-                <span key="b">Mammite</span>,
-              ]}
-              className="font-display text-[clamp(3.4rem,9vw,8rem)] leading-[0.9] uppercase"
-            />
-          </div>
-          <Reveal className="flex flex-col items-start gap-5 lg:items-end">
-            <a href={business.instagram.url} target="_blank" rel="noopener noreferrer" className="font-serif text-3xl italic transition-colors hover:text-tomato">
-              {business.instagram.handle}
-            </a>
-            <Button href={business.instagram.url}>Zaprati nas na Instagramu</Button>
-          </Reveal>
-        </div>
+    <section id="galerija" aria-labelledby="galerija-naslov" className={`bg-paper ${section}`}>
+      <div className={wrap}>
+        <Reveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <h2 id="galerija-naslov" className={h2}>
+            Trenuci iz <span className="font-serif normal-case italic text-tomato">Mammite</span>
+          </h2>
+          <Button variant="link" href={business.instagram.url}>
+            {business.instagram.handle}
+          </Button>
+        </Reveal>
 
-        <ul className="columns-2 gap-3 md:columns-3 md:gap-5 [&>li]:mb-3 md:[&>li]:mb-5">
+        <ul className="gallery-grid grid gap-2 md:gap-4">
           {photos.map((p, i) => (
-            <li key={p.alt} className="break-inside-avoid">
-              <Reveal delay={(i % 3) * 0.08}>
-                <button type="button" onClick={() => openAt(i)} className="group relative block w-full overflow-hidden bg-ink" aria-label={`Uvećaj: ${p.alt}`}>
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 33vw, 50vw"
-                    className="h-auto w-full transition-[transform,opacity] duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05] group-hover:opacity-85"
-                  />
-                  <span className="absolute right-3 bottom-3 grid h-10 w-10 translate-y-3 place-items-center rounded-full bg-paper text-lg text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                    +
-                  </span>
-                </button>
-              </Reveal>
+            <li key={p.alt} style={{ gridArea: p.area }}>
+              <button type="button" onClick={() => openAt(i)} className="group relative block h-full w-full overflow-hidden bg-ink" aria-label={`Uvećaj: ${p.alt}`}>
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              </button>
             </li>
           ))}
         </ul>
