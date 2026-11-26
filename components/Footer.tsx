@@ -14,7 +14,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Brza navigacija">
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:flex sm:gap-8">
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-[0.95rem] sm:flex sm:gap-8">
               {navLinks.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="transition-colors hover:text-crust">
@@ -25,7 +25,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <address className="space-y-1.5 text-sm not-italic md:text-right">
+          <address className="space-y-1.5 text-[0.95rem] not-italic md:text-right">
             <a href={business.maps.url} target="_blank" rel="noopener noreferrer" className="block transition-colors hover:text-crust">
               {fullAddress}
             </a>
@@ -38,7 +38,7 @@ export function Footer() {
           </address>
         </div>
 
-        <p className="mt-12 border-t border-paper/10 pt-6 text-xs text-paper/45">
+        <p className="mt-12 border-t border-paper/10 pt-6 text-sm text-paper/50">
           © {new Date().getFullYear()} {business.name} · {business.tagline}, Beograd
         </p>
       </div>

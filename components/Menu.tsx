@@ -7,7 +7,7 @@ import { business } from "@/data/business";
 import { menu, type MenuItem } from "@/data/menu";
 import { menuPhotos } from "@/lib/menuPhotos";
 import { Button, Reveal, ease } from "./ui";
-import { h2, section, wrap } from "./styles";
+import { h2, wrap } from "./styles";
 
 const PREVIEW_COUNT = 6; // koliko pica se vidi pre "Prikaži ceo meni"
 
@@ -37,7 +37,7 @@ function Item({ item }: { item: MenuItem }) {
             </span>
           ))}
         </h4>
-        <p className="mt-0.5 text-[0.92rem] leading-snug text-ink-soft">{item.ingredients}</p>
+        <p className="mt-1 text-base leading-normal text-ink-soft">{item.ingredients}</p>
       </div>
     </motion.li>
   );
@@ -54,7 +54,7 @@ export function Menu() {
   const groups = collapsed ? [{ ...category.groups[0], items: category.groups[0].items.slice(0, PREVIEW_COUNT) }] : category.groups;
 
   return (
-    <section id="meni" aria-labelledby="meni-naslov" className={`bg-cream ${section}`}>
+    <section id="meni" aria-labelledby="meni-naslov" className="bg-cream pt-12 pb-20 md:pt-16 md:pb-28">
       <div className={wrap}>
         <Reveal className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
           <h2 id="meni-naslov" className={h2}>
@@ -104,7 +104,7 @@ export function Menu() {
               <div className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-4">
                 {category.groups.map((g) => (
                   <div key={g.label}>
-                    <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">{g.label}</h3>
+                    <h3 className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-muted">{g.label}</h3>
                     <ul className="mt-3 space-y-1.5">
                       {g.items.map((i) => (
                         <li key={i.id}>{i.name}</li>
@@ -118,7 +118,7 @@ export function Menu() {
                 <div key={g.label} className="mt-8">
                   {category.groups.length > 1 && (
                     <h3 className="mb-1 flex items-baseline gap-3">
-                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.22em]">{g.label}</span>
+                      <span className="text-[0.75rem] font-semibold uppercase tracking-[0.22em]">{g.label}</span>
                       <span className="font-serif text-lg italic text-muted">{g.note}</span>
                     </h3>
                   )}
@@ -151,10 +151,12 @@ export function Menu() {
         </div>
 
         <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted">
+          <p className="text-[0.95rem] text-muted">
             <span className="font-semibold text-basil">vege</span> vegetarijanska · <span className="font-semibold text-tomato">ljuta</span> sa ljutom papričicom · cene na Wolt-u
           </p>
-          <Button href={business.wolt.url}>Naruči na Wolt-u</Button>
+          <Button href={business.wolt.url} className="w-full sm:w-auto">
+            Naruči na Wolt-u
+          </Button>
         </div>
       </div>
     </section>

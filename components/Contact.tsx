@@ -3,7 +3,7 @@ import { Button, Reveal } from "./ui";
 import { h2, section, wrap } from "./styles";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const label = "text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted";
+const label = "text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-muted";
 const link = "underline decoration-ink/20 underline-offset-4 transition-colors hover:text-tomato hover:decoration-tomato";
 
 export function Contact() {
@@ -22,7 +22,7 @@ export function Contact() {
                 <a href={business.maps.url} {...ext} className={link}>
                   {fullAddress}
                 </a>
-                <span className="mt-1 block text-sm text-muted">{business.address.district}</span>
+                <span className="mt-1 block text-base text-muted">{business.address.district}</span>
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
@@ -53,9 +53,11 @@ export function Contact() {
           </dl>
           <p className="mt-7 text-muted">Ljubimci su dobrodošli.</p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href={business.wolt.url}>Naruči na Wolt-u</Button>
-            <Button variant="ghost" href={business.phone.href}>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button href={business.wolt.url} className="w-full sm:w-auto">
+              Naruči na Wolt-u
+            </Button>
+            <Button variant="ghost" href={business.phone.href} className="w-full sm:w-auto">
               Pozovi
             </Button>
           </div>

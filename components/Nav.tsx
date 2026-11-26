@@ -35,7 +35,7 @@ export function Nav() {
       >
         <nav aria-label="Glavna navigacija" className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 md:px-10">
           <a href="#pocetna" aria-label="Mammita Pizzeria — početna" onClick={() => setMenuOpen(false)}>
-            <Logo size={solid ? 52 : 68} className="transition-[width,height] duration-500" />
+            <Logo priority size={solid ? 52 : 68} className="transition-[width,height] duration-500" />
           </a>
 
           <ul className="hidden items-center gap-9 lg:flex">
@@ -52,7 +52,7 @@ export function Nav() {
           <div className="flex items-center gap-2 md:gap-4">
             <a
               {...wolt}
-              className="hidden min-h-11 items-center bg-tomato px-6 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-paper transition-colors duration-300 hover:bg-ink sm:inline-flex"
+              className="hidden min-h-11 items-center bg-tomato px-6 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-paper transition-colors duration-300 hover:bg-ink sm:inline-flex"
             >
               Naruči na Wolt-u
             </a>
